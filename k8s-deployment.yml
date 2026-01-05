@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api-gateway
+spec:
+  replicas: 1 # Specifies the desired number of Pod replicas
+  selector:
+    matchLabels:
+      app: api-gateway # Selects Pods with the label 'app: nginx'
+  template:
+    metadata:
+      labels:
+        app: api-gateway # Labels applied to the Pods created by this Deployment
+    spec:
+      containers:
+        - name: api-gateway # Name of the container
+#          image: api-gateway:0.0.1 # Docker image to use for the container
+          image: 521665726863.dkr.ecr.ap-south-1.amazonaws.com/api-gateway:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080 # Port the container listens on
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: api-gateway
+spec:
+  selector:
+    app: api-gateway
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8080
+  type: LoadBalancer

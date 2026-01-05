@@ -1,0 +1,35 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: API-GATEWAY
+  cloud:
+    gateway:
+      routes:
+         - id: TEST
+           uri: lb://TEST
+           predicates:
+             - Path=/test/**
+           filters:
+             - AuthenticationFilter
+         - id: AUTH-SERVICE
+           uri: lb://AUTH-SERVICE
+           predicates:
+             - Path=/auth/**
+           filters:
+             - AuthenticationFilter
+         - id: DEMO
+           uri: http://demo
+           predicates:
+             - Path=/demoms/**
+         - id: CRUDDEMO
+           uri: http://cruddemo
+           predicates:
+             - Path=/cruddemo/**
+
+
+
+
+
+
+
